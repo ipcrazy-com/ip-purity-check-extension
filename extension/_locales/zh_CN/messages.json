@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "IP 纯净度体检 by IPCrazy — 查出口 IP、原生度与 WebRTC"
+  },
+  "extDescription": {
+    "message": "一键查看当前出口 IP 纯净度评分、原生/广播与家宽/机房属性、多库定位、DNSBL 黑名单、WebRTC 与时区一致性。"
+  }
+}

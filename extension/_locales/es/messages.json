@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "IP Purity Check by IPCrazy — Mi IP, ASN y WebRTC"
+  },
+  "extDescription": {
+    "message": "Verifica pureza de IP, ISP nativo/broadcast, ASN/RDAP, listas DNSBL, fugas WebRTC y zona horaria en 1 clic."
+  }
+}

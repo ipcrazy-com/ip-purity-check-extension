@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "IP Purity Check by IPCrazy — IP 순도·ASN·WebRTC 검사"
+  },
+  "extDescription": {
+    "message": "출구 IP 순도 점수, 네이티브/ISP/데이터센터 분류, ASN·RDAP, DNSBL 블랙리스트, WebRTC 및 시간대 일치 여부를 원클릭으로 확인하세요."
+  }
+}

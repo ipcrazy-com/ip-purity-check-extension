@@ -1,0 +1,28 @@
+{
+  "name": "ip-purity-check-extension",
+  "version": "1.0.0",
+  "description": "IP Purity Check by IPCrazy — Open-source Manifest V3 Chrome extension for exit IP, ASN, native vs broadcast ISP classification, DNSBL blacklist, WebRTC leak, and timezone alignment checks.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-zip.mjs"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "ip-check",
+    "ip-purity",
+    "my-ip",
+    "asn",
+    "webrtc-leak-test",
+    "dnsbl",
+    "ipcrazy"
+  ],
+  "author": "IPCrazy <hi@ipcrazy.com>",
+  "license": "MIT",
+  "homepage": "https://ipcrazy.com/tools/ip-purity-check",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ipcrazy-com/ip-purity-check-extension.git"
+  }
+}

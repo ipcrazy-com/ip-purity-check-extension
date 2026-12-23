@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IP Purity Check by IPCrazy</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../icons/icon32.png" alt="IP Purity Check" class="brand-icon" width="24" height="24" />
+        <div class="brand-text">
+          <span id="brandTitle" class="brand-title">IP Purity Check</span>
+          <span id="brandSub" class="brand-sub">by IPCrazy</span>
+        </div>
+      </div>
+      <div class="top-controls">
+        <select id="localeSelect" class="locale-select" aria-label="Language"></select>
+        <button id="refreshBtn" class="icon-btn" type="button" title="Refresh">↻</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button id="tabInspect" class="tab active" type="button" role="tab" aria-selected="true">Inspect</button>
+      <button id="tabHistory" class="tab" type="button" role="tab" aria-selected="false">History</button>
+    </nav>
+
+    <section id="viewInspect" class="view">
+      <form id="lookupForm" class="lookup-bar">
+        <input id="lookupInput" class="lookup-input" type="text" autocomplete="off" spellcheck="false" />
+        <button id="lookupBtn" class="btn-primary" type="submit">Check</button>
+        <button id="myIpBtn" class="btn-ghost" type="button" hidden>My IP</button>
+      </form>
+
+      <div id="errorBox" class="error-box" hidden></div>
+      <div id="loadingBox" class="loading-box" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loadingText">Analyzing…</span>
+      </div>
+
+      <div id="reportContent" hidden>
+        <div id="customBanner" class="custom-banner" hidden>
+          <span id="customBannerText"></span>
+        </div>
+
+        <section class="hero-card">
+          <div class="score-col">
+            <div id="scoreRing" class="score-ring">
+              <span id="scoreNum" class="score-num">--</span>
+              <span id="scoreLabel" class="score-sub">Purity</span>
+            </div>
+            <span id="gradeBadge" class="grade-pill">Grade --</span>
+          </div>
+
+          <div class="hero-info">
+            <div class="ip-row">
+              <button id="ipCopyBtn" class="ip-btn" type="button" title="Click to copy IP">
+                <span id="ipText" class="mono">--</span>
+                <span id="copyHint" class="copy-hint">Copy</span>
+              </button>
+              <span id="ipVerBadge" class="ver-badge">IPv4</span>
+            </div>
+            <div id="locationLine" class="location-line">--</div>
+            <div class="pills-row" id="corePills"></div>
+          </div>
+        </section>
+
+        <section class="meta-grid">
+          <div class="meta-cell">
+            <span id="labelIsp" class="meta-k">ISP / Org</span>
+            <strong id="valIsp" class="meta-v">--</strong>
+          </div>
+          <div class="meta-cell">
+            <span id="labelAsn" class="meta-k">ASN</span>
+            <strong id="valAsn" class="meta-v mono">--</strong>
+          </div>
+          <div class="meta-cell">
+            <span id="labelRdap" class="meta-k">RDAP Reg</span>
+            <strong id="valRdap" class="meta-v">--</strong>
+          </div>
+          <div class="meta-cell">
+            <span id="labelLatency" class="meta-k">Latency</span>
+            <strong id="valLatency" class="meta-v mono">--</strong>
+          </div>
+        </section>
+
+        <section id="envSection" class="panel">
+          <h2 id="sectionEnv" class="panel-title">Browser Environment Audit</h2>
+          <div class="env-grid">
+            <div class="env-item">
+              <span id="envWebrtcLabel" class="env-k">WebRTC</span>
+              <span id="envWebrtcVal" class="env-badge neutral">--</span>
+            </div>
+            <div class="env-item">
+              <span id="envTzLabel" class="env-k">Timezone</span>
+              <span id="envTzVal" class="env-badge neutral">--</span>
+            </div>
+            <div class="env-item">
+              <span id="envLangLabel" class="env-k">Language</span>
+              <span id="envLangVal" class="env-badge neutral">--</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 id="sectionScenarios" class="panel-title">B2B Scenario Readiness</h2>
+          <div id="scenarioGrid" class="scenario-grid"></div>
+        </section>
+
+        <section class="panel">
+          <h2 id="sectionSources" class="panel-title">Multi-Source GeoIP &amp; RDAP</h2>
+          <div id="sourcesList" class="sources-list"></div>
+        </section>
+
+        <section id="upgradeCard" class="upgrade-card" hidden>
+          <div class="upgrade-copy">
+            <strong id="upgradeTitle"></strong>
+            <p id="upgradeDesc"></p>
+          </div>
+          <a
+            id="upgradeLink"
+            href="https://ipcrazy.com/dashboard/buy/static-isp?promo=TRY1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="upgrade-btn"
+          ></a>
+        </section>
+
+        <div class="action-bar">
+          <button id="exportPngBtn" class="btn-secondary" type="button">Export Card PNG</button>
+          <button id="copyReportBtn" class="btn-secondary" type="button">Copy Report</button>
+        </div>
+      </div>
+
+      <label class="badge-toggle">
+        <input id="autoBadgeCheckbox" type="checkbox" />
+        <span id="autoBadgeLabel">Auto-update toolbar badge (5m)</span>
+      </label>
+    </section>
+
+    <section id="viewHistory" class="view" hidden>
+      <div class="history-head">
+        <span id="historyCount" class="history-count">0</span>
+        <button id="clearHistoryBtn" class="btn-ghost" type="button">Clear</button>
+      </div>
+      <div id="historyEmpty" class="history-empty" hidden></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <footer class="footer">
+      <a
+        id="footerWebTools"
+        href="https://ipcrazy.com/tools/ip-purity-check"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Full Web Diagnostics</a>
+      <span class="sep">·</span>
+      <a
+        id="footerProxyExt"
+        href="https://chromewebstore.google.com/detail/ipcrazy-proxy/gconplafmabijincjjiocmlkbgilenoh"
+        target="_blank"
+        rel="noopener noreferrer"
+      >IPCrazy Proxy Switcher</a>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

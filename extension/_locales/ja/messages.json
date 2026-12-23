@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "IP Purity Check by IPCrazy — IP純度・ASN・WebRTC確認"
+  },
+  "extDescription": {
+    "message": "出口 IP の純度スコア、ネイティブ/ISP/DC 判定、ASN・RDAP、DNSBL ブラックリスト、WebRTC とタイムゾーン整合性をワンクリック確認。"
+  }
+}
